@@ -64,6 +64,12 @@ results in the test cases are therefore **our own assumptions** about sensible
 banking behaviour. Where the app differs, we record it as an observation with
 steps to reproduce. We do not call it a confirmed defect.
 
+In the automated suite, these cases will be marked as **expected failures**
+(Playwright's `test.fail()`). Each test checks the rule we assumed and names its
+observation. The run stays green while the app differs from the rule, and turns
+red if the app starts following it, which tells us to update the test and the
+observation.
+
 ## Risks
 
 | Risk | Response |

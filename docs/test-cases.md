@@ -88,4 +88,4 @@ For these, add a $33.33 deposit and an $11.11 withdrawal through the API first.
 | HIS-07 | N | Search for an amount or ID that does not exist | Empty results | As expected |
 | HIS-08 | N | Enter a date as `2026-12-28` | "Invalid date format" | As expected |
 | HIS-09 | N | Search by amount with the field empty | "Invalid amount" | As expected |
-| HIS-10 | P | Filter activity by month and by type | Only matching entries | Not run yet |
+| HIS-10 | P | Filter activity by month and by type | Only matching entries | As expected |
