@@ -10,6 +10,8 @@ savings account, which leaves $415.50 in checking and $100.00 in savings.
 links to an [observation](observations.md). The expected results are our own
 assumptions, because ParaBank has no published requirements.
 
+Every case here is automated. The ID is at the start of the test title.
+
 ## Create a customer
 
 | ID | Type | Do this | Expected | Seen |
@@ -59,6 +61,8 @@ assumptions, because ParaBank has no published requirements.
 | TRF-07 | N | Leave the amount empty | A message beside the field, no money moves | Differs: [OBS-06](observations.md#obs-06) (no money moved) |
 | TRF-08 | N | Enter `abc` as the amount | A message beside the field, no money moves | Differs: [OBS-06](observations.md#obs-06) (no money moved) |
 | TRF-09 | N | Transfer to an unknown account (API) | Refused, no money moves | As expected |
+| TRF-10 | B | Transfer the whole balance (API) | Accepted, checking shows $0.00 | As expected |
+| TRF-11 | P | Transfer, then read both accounts' transactions (API) | A debit in one and a matching credit in the other | As expected |
 
 ## Bill payment
 
@@ -89,3 +93,15 @@ For these, add a $33.33 deposit and an $11.11 withdrawal through the API first.
 | HIS-08 | N | Enter a date as `2026-12-28` | "Invalid date format" | As expected |
 | HIS-09 | N | Search by amount with the field empty | "Invalid amount" | As expected |
 | HIS-10 | P | Filter activity by month and by type | Only matching entries | As expected |
+
+## Customers and accounts through the API
+
+These cases, TRF-10 and TRF-11 were added with the automated tests on 29 December 2026.
+
+| ID | Type | Do this | Expected | Seen |
+| --- | --- | --- | --- | --- |
+| API-01 | P | Log in with the right details | The matching customer | As expected |
+| API-02 | N | Log in with a wrong password | Refused with a clear message | As expected |
+| API-03 | P | List a new customer's accounts | One checking account with $515.50 | As expected |
+| API-04 | N | Read an unknown account | Refused with a clear message | As expected |
+| API-05 | N | Read customer details without logging in | Refused | Differs: [OBS-09](observations.md#obs-09) |
