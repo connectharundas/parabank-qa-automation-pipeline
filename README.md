@@ -8,7 +8,7 @@ a public demo app made by Parasoft. This project is not affiliated with,
 commissioned by, or endorsed by Parasoft. It uses fictional data only, and it
 tests a private copy running in Docker, never Parasoft's hosted demo.
 
-**Built with:** Playwright, TypeScript, Docker Compose, Jenkins.
+**Built with:** Playwright, TypeScript, Docker Compose, Jenkins, Allure Report.
 
 ![Playwright report with all 55 tests listed as passed](docs/images/playwright-report.png)
 
@@ -45,6 +45,7 @@ confirmed defects.
 - [Automation guide](docs/automation-guide.md): how the tests are organised and why
 - [Docker guide](docs/docker-guide.md): how the containers work, and troubleshooting
 - [Jenkins guide](docs/jenkins-guide.md): how to run the pipeline, and troubleshooting
+- [Allure guide](docs/allure-guide.md): the charts, and how results are kept over time
 
 ## Architecture
 
@@ -57,7 +58,7 @@ confirmed defects.
                └─ tests      Playwright, calls http://parabank:8080
                      │
                      ▼
-            Test results and HTML report, shown in Jenkins
+            Test results, Playwright report and Allure trends, shown in Jenkins
 ```
 
 ## Run the app and tests
@@ -116,9 +117,14 @@ BASE_URL=http://localhost:8085/parabank/ npm test
 ## The CI pipeline
 
 For each build, Jenkins gets the code from GitHub, starts a fresh ParaBank, runs
-every test, publishes the results and the Playwright report, and cleans up. A failing
-test turns the build red. The [Jenkins guide](docs/jenkins-guide.md) shows how to
-run it on your own computer.
+every test, publishes the results and two reports, and cleans up. A failing test turns
+the build red. It also runs once a day, while Jenkins is running.
+
+- The **Playwright report** shows why a test failed, with a screenshot and a trace.
+- The **Allure report** shows trends over the last 30 runs: results, run time and
+  stability. The [Allure guide](docs/allure-guide.md) explains the charts.
+
+The [Jenkins guide](docs/jenkins-guide.md) shows how to run it on your own computer.
 
 ## Latest results
 

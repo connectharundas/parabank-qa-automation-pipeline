@@ -35,10 +35,12 @@ docker compose up -d --build --wait
 1. Click **parabank-tests**.
 2. Click **Build Now**.
 3. Wait for a green tick (passed) or a red cross (failed) beside the build number.
-4. Click **Playwright report** to see every test.
+4. Click **Playwright report** to see every test, or **Allure report** for charts over
+   many runs. The [Allure guide](allure-guide.md) explains the charts.
 
-After the first build, Jenkins also looks for new commits about every 15 minutes,
-while it is running.
+After the first build, Jenkins also looks for new commits about every 15 minutes, and
+runs the tests once a day between 18:00 and 19:00 India time. Both only work while
+Jenkins is running.
 
 ## What the pipeline does
 
@@ -50,7 +52,7 @@ The steps are in the [`Jenkinsfile`](../Jenkinsfile):
 | Build test image | Prepares the container that holds the tests |
 | Start ParaBank | Starts a fresh ParaBank and waits until it is ready |
 | Run tests | Runs every Playwright test |
-| Afterwards, always | Saves the results and report, then removes the containers |
+| Afterwards, always | Saves the results and both reports, then removes the containers |
 
 If a test fails, the build turns red and the report is still published.
 
@@ -74,6 +76,8 @@ docker compose down --volumes   # stop and delete everything
 | The Playwright report is blank | Open Jenkins at `localhost`, not `127.0.0.1` |
 | `no space left on device` | Free some disk space, or run `docker compose down --volumes` to start again |
 | A red dot on the gear icon | Jenkins has suggestions, such as using a separate build machine. They are not errors, and the tests still run |
+| The build is yellow (unstable) | The Allure report could not be built. The end of **Console Output** says why |
+| There is no **Allure report** link | Jenkins is using an older branch. In the `jenkins` folder, run `git switch master`, `git pull` and `docker compose up -d --build --wait`, then **Build Now** |
 | Anything else | Open the build, click **Console Output**, and read upwards from the end |
 
 ## Design choices
