@@ -78,9 +78,9 @@ observation.
 | Data left by one test affects another | One new customer per test |
 | Simultaneous writes fail | Start with one worker |
 | The app is up but its database is not set up | Load the home page first, then wait for the login form |
-| Jenkins also uses port 8080 by default | Give Jenkins a different host port in Stage 4 |
+| Jenkins also uses port 8080 by default | Jenkins uses port 8090 and its own Docker engine |
 
-## Stage 1 is done when
+## The test plan is done when
 
 - The main flows are confirmed in a locally run app.
 - Each has positive, negative and boundary cases, where they apply.
