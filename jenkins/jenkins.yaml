@@ -1,0 +1,42 @@
+# Jenkins settings, applied at every start. This replaces clicking through the setup pages.
+jenkins:
+  systemMessage: "ParaBank QA portfolio project. Local use only."
+  # One build at a time, because the tests share one ParaBank.
+  numExecutors: 1
+  # Do not send usage statistics to the Jenkins project.
+  noUsageStatistics: true
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          # Read from a Docker secret. The value is never stored in this repository.
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "http://localhost:${JENKINS_PORT:-8090}/"
+  # Jenkins blocks scripts in report pages, which would leave the Playwright report
+  # blank. Serving reports from a second address lets them work safely.
+  resourceRoot:
+    url: "http://127.0.0.1:${JENKINS_PORT:-8090}/"
+
+jobs:
+  - script: |
+      pipelineJob('parabank-tests') {
+        description('Runs the Playwright tests against ParaBank in Docker.')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/connectharundas/parabank-qa-automation-pipeline.git') }
+                branch('*/${PIPELINE_BRANCH:-master}')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

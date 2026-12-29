@@ -1,0 +1,55 @@
+# A private Jenkins for this project. See docs/jenkins-guide.md.
+name: parabank-jenkins
+
+services:
+  # A separate Docker engine for the pipeline, following the Jenkins documentation.
+  # Builds use this one and never touch the containers on your own computer.
+  docker:
+    image: docker:29.10.2-dind
+    # Running Docker inside Docker needs extra rights. Use this setup on your own computer only.
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    volumes:
+      - docker-certs:/certs/client
+      - docker-data:/var/lib/docker
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  jenkins:
+    build: .
+    ports:
+      # Only your own computer can open Jenkins.
+      - "127.0.0.1:${JENKINS_PORT:-8090}:8080"
+    environment:
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_CERT_PATH: /certs/client
+      DOCKER_TLS_VERIFY: "1"
+      JENKINS_PORT: ${JENKINS_PORT:-8090}
+      PIPELINE_BRANCH: ${PIPELINE_BRANCH:-master}
+    secrets:
+      - JENKINS_ADMIN_PASSWORD
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - docker-certs:/certs/client:ro
+    depends_on:
+      docker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8080/login"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+secrets:
+  JENKINS_ADMIN_PASSWORD:
+    # Comes from jenkins/.env, which Git ignores.
+    environment: JENKINS_ADMIN_PASSWORD
+
+volumes:
+  jenkins-home:
+  docker-certs:
+  docker-data:

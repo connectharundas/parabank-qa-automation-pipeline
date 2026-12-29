@@ -89,7 +89,7 @@ or use `npm test` if you have Node.js installed.
 - **The app is only open to your own computer** (`127.0.0.1`). ParaBank's API does
   not check who is calling, so it should not be open to a network.
 - **The report is copied out, not shared as a folder.** This avoids file permission
-  problems, and should also suit Jenkins in Stage 4.
+  problems, and it also works in Jenkins.
 - **The tests do not run as the administrator user** inside the container.
 
 ## If something goes wrong
@@ -97,7 +97,7 @@ or use `npm test` if you have Node.js installed.
 | You see | Try this |
 | --- | --- |
 | `Cannot connect to the Docker daemon` | Open Docker Desktop and wait until it is running |
-| `port is already allocated` or `address already in use` | Use another port: `PARABANK_PORT=8085 docker compose up ...`, then open `localhost:8085` |
+| `port is already allocated` or `address already in use` | An older ParaBank may still be running: `docker rm -f parabank`. Otherwise use another port: `PARABANK_PORT=8085 docker compose up ...`, then open `localhost:8085` |
 | `parabank` is `unhealthy` | Read its log: `docker compose logs parabank` |
 | `ParaBank is not ready at ...` | Check that `BASE_URL` in `compose.yaml` uses `parabank`, not `localhost` |
 | Your test changes have no effect | Add `--build`, so the test container is rebuilt |

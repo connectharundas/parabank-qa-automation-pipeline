@@ -14,7 +14,12 @@ export default defineConfig({
   // Fail the pipeline if someone leaves test.only in the code.
   forbidOnly: !!process.env.CI,
 
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    // Jenkins reads this file to show results and trends.
+    ['junit', { outputFile: 'test-results/junit.xml' }],
+  ],
 
   use: {
     baseURL,

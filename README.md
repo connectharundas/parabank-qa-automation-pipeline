@@ -14,8 +14,8 @@ tests a private copy running in Docker, never Parasoft's hosted demo.
 | --- | --- | --- |
 | 1 | Test strategy and manual test cases | Done |
 | 2 | Playwright UI and API tests in TypeScript | Done |
-| 3 | Docker Compose for the app and the test runner | In review |
-| 4 | Jenkins pipeline with a published test report | Not started |
+| 3 | Docker Compose for the app and the test runner | Done |
+| 4 | Jenkins pipeline with a published test report | In review |
 | 5 | Cloud VM plan, only after everything works locally | Not started |
 
 ## Documents
@@ -25,6 +25,21 @@ tests a private copy running in Docker, never Parasoft's hosted demo.
 - [Observations](docs/observations.md): surprising behaviour, with steps to reproduce
 - [Automation guide](docs/automation-guide.md): how the tests are organised and why
 - [Docker guide](docs/docker-guide.md): how the containers work, and troubleshooting
+- [Jenkins guide](docs/jenkins-guide.md): how to run the pipeline, and troubleshooting
+
+## Architecture
+
+```
+ GitHub ──► Jenkins (in Docker, on your computer)
+               │  runs the Jenkinsfile
+               ▼
+            Docker Compose
+               ├─ parabank   the app under test
+               └─ tests      Playwright, calls http://parabank:8080
+                     │
+                     ▼
+            Test results and HTML report, shown in Jenkins
+```
 
 ## Run the app and tests
 
@@ -71,6 +86,13 @@ If ParaBank uses another address, set `BASE_URL`:
 ```sh
 BASE_URL=http://localhost:8085/parabank/ npm test
 ```
+
+## The CI pipeline
+
+For each build, Jenkins gets the code from GitHub, starts a fresh ParaBank, runs
+every test, publishes the results and the Playwright report, and cleans up. A failing
+test turns the build red. The [Jenkins guide](docs/jenkins-guide.md) shows how to
+run it on your own computer.
 
 ## Latest results
 
