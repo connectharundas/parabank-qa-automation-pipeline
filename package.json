@@ -1,0 +1,18 @@
+{
+  "name": "parabank-qa-automation-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent portfolio project: Playwright tests for the ParaBank demo app",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}
