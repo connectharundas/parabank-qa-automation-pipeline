@@ -3,6 +3,8 @@ jenkins:
   systemMessage: "ParaBank QA portfolio project. Local use only."
   # One build at a time, because the tests share one ParaBank.
   numExecutors: 1
+  # Do not send usage statistics to the Jenkins project.
+  noUsageStatistics: true
   securityRealm:
     local:
       allowsSignup: false
