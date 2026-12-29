@@ -12,7 +12,7 @@ tests a private copy running in Docker, never Parasoft's hosted demo.
 
 | Stage | What it adds | Status |
 | --- | --- | --- |
-| 1 | Test strategy and manual test cases | In review |
+| 1 | Test strategy and manual test cases | Done |
 | 2 | Playwright UI and API tests in TypeScript | In review |
 | 3 | Docker Compose for the app and the test runner | Not started |
 | 4 | Jenkins pipeline with a published test report | Not started |
