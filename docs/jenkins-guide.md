@@ -73,6 +73,7 @@ docker compose down --volumes   # stop and delete everything
 | `Unable to find Jenkinsfile` | The branch has no `Jenkinsfile`. Jenkins uses `master` unless you set `PIPELINE_BRANCH` |
 | The Playwright report is blank | Open Jenkins at `localhost`, not `127.0.0.1` |
 | `no space left on device` | Free some disk space, or run `docker compose down --volumes` to start again |
+| A red dot on the gear icon | Jenkins has suggestions, such as using a separate build machine. They are not errors, and the tests still run |
 | Anything else | Open the build, click **Console Output**, and read upwards from the end |
 
 ## Design choices
