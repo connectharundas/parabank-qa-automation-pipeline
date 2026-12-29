@@ -17,6 +17,7 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
+    ['allure-playwright', { resultsDir: 'allure-results' }],
     // Jenkins reads this file to show results and trends.
     ['junit', { outputFile: 'test-results/junit.xml' }],
   ],

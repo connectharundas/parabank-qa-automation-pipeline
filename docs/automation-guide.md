@@ -7,6 +7,7 @@ How the Playwright project is organised, and why.
 | Path | What it holds |
 | --- | --- |
 | `playwright.config.ts` | How tests run: one worker, no retries, the reports |
+| `allurerc.mjs` | The charts and groups in the [Allure report](allure-guide.md) |
 | `src/environment.ts` | The address of the app, and a block on Parasoft's hosted demo |
 | `src/global-setup.ts` | Waits until ParaBank and its database are ready |
 | `src/fixtures.ts` | Reusable setup, such as a new customer for each test |
