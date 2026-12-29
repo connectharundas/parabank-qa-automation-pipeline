@@ -13,8 +13,8 @@ tests a private copy running in Docker, never Parasoft's hosted demo.
 | Stage | What it adds | Status |
 | --- | --- | --- |
 | 1 | Test strategy and manual test cases | Done |
-| 2 | Playwright UI and API tests in TypeScript | In review |
-| 3 | Docker Compose for the app and the test runner | Not started |
+| 2 | Playwright UI and API tests in TypeScript | Done |
+| 3 | Docker Compose for the app and the test runner | In review |
 | 4 | Jenkins pipeline with a published test report | Not started |
 | 5 | Cloud VM plan, only after everything works locally | Not started |
 
@@ -24,31 +24,37 @@ tests a private copy running in Docker, never Parasoft's hosted demo.
 - [Manual test cases](docs/test-cases.md): positive, negative and boundary cases
 - [Observations](docs/observations.md): surprising behaviour, with steps to reproduce
 - [Automation guide](docs/automation-guide.md): how the tests are organised and why
+- [Docker guide](docs/docker-guide.md): how the containers work, and troubleshooting
 
-## Run ParaBank locally
+## Run the app and tests
 
-You need Docker. ParaBank will be available on your own computer only.
-
-```sh
-docker run -d --name parabank -p 127.0.0.1:8080:8080 parasoft/parabank:latest
-```
-
-Wait about 10 seconds, then open <http://localhost:8080/parabank/index.htm>.
-The first visit sets up the demo database, so always start from that page.
-
-To remove the container and all its data:
+You only need [Docker](https://docs.docker.com/desktop/). From the project folder:
 
 ```sh
-docker rm -f parabank
+docker compose up --build --attach tests --exit-code-from tests   # run everything
+docker compose cp tests:/app/playwright-report .                  # copy the report out
+docker compose down                                               # clean up
 ```
+
+Then open `playwright-report/index.html`. The [Docker guide](docs/docker-guide.md)
+explains each step and lists common problems.
+
+To explore ParaBank by hand, start only the app and open
+<http://localhost:8080/parabank/index.htm>:
+
+```sh
+docker compose up -d --wait parabank
+```
+
+Always start from that page, because the first visit sets up the demo database.
 
 The image name and port come from Parasoft's
-[Docker Hub page](https://hub.docker.com/r/parasoft/parabank). That page also
-lists ports 61616 (messaging) and 9001 (database), which this project does not need.
+[Docker Hub page](https://hub.docker.com/r/parasoft/parabank).
 
-## Run the tests
+## Run the tests without a test container
 
-You need ParaBank running as shown above, and [Node.js](https://nodejs.org) 22.
+This is handy while writing tests. Start the app as above, and install
+[Node.js](https://nodejs.org) 22 or 24.
 
 ```sh
 npm ci                            # install the exact package versions
@@ -60,15 +66,16 @@ npm run report                    # open the HTML report
 `npm run test:api` and `npm run test:ui` run one group. `npm run typecheck`
 checks the TypeScript without running anything.
 
-If ParaBank runs at another address, set `BASE_URL`:
+If ParaBank uses another address, set `BASE_URL`:
 
 ```sh
-BASE_URL=http://localhost:9090/parabank/ npm test
+BASE_URL=http://localhost:8085/parabank/ npm test
 ```
 
 ## Latest results
 
-Run on 29 December 2026 against ParaBank in Docker, using Chromium:
+Run on 29 December 2026 with the app and the tests in Docker
+containers, using Chromium:
 
 | Result | Tests |
 | --- | --- |

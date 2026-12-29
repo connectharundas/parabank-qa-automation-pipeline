@@ -12,8 +12,8 @@ ParaBank running in Docker, image `parasoft/parabank:latest`, explored on
 
 `sha256:040054fe3fb1505020b8ab14313b9bd9032c24ada6eb1e3b096dc1288fe3b081`
 
-`latest` can change at any time. Stage 3 will pin the build so that a test
-failure points to a real change and not to a silently updated app.
+`latest` can change at any time, so `compose.yaml` pins this build. A test failure
+then points to a real change and not to a silently updated app.
 
 ## Flows confirmed in the app
 
@@ -74,7 +74,7 @@ observation.
 
 | Risk | Response |
 | --- | --- |
-| The app image changes | Pin the build in Stage 3 |
+| The app image changes | The build is pinned in `compose.yaml` |
 | Data left by one test affects another | One new customer per test |
 | Simultaneous writes fail | Start with one worker |
 | The app is up but its database is not set up | Load the home page first, then wait for the login form |
